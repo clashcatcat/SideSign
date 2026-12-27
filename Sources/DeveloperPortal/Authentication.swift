@@ -322,6 +322,10 @@ public extension DeveloperPortal {
             "X-MMe-Client-Info": anisetteData.clientInfo,
             "Accept": "*/*",
             "User-Agent": h.grandSlam.userAgent,
+            // Since 2026-12-25 Apple answers GrandSlam init/complete with -20970 when the
+            // request doesn't name the client app; any non-empty name passes.
+            "X-Apple-I-Client-Bundle-Id": "io.sidestore.SideStore",
+            "X-Apple-Client-App-Name": "SideStore",
             "Connection": "close"
         ]
         headers.forEach { request.setValue($1, forHTTPHeaderField: $0) }
